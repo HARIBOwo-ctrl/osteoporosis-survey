@@ -19,7 +19,7 @@
     --bg: #f4f7fb;
     --card: #ffffff;
     --text: #1c2b3a;
-    --text-light: #5a7080;
+    --text-light: #445e6e;
     --border: #d0dce8;
     --shadow: 0 4px 24px rgba(26,74,107,0.10);
     --radius: 16px;
@@ -430,41 +430,6 @@
   }
   .guideline-box strong { color: var(--primary); }
 
-  /* QR Section */
-  .qr-card {
-    background: var(--card);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 22px 24px;
-    margin-top: 16px;
-    text-align: center;
-  }
-  .qr-card h3 {
-    font-size: 0.85rem;
-    color: var(--text-light);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 4px;
-  }
-  .qr-card p { font-size: 0.8rem; color: var(--text-light); margin-bottom: 16px; }
-  #qrcode { display: inline-block; }
-  #qrcode img, #qrcode canvas { border-radius: 8px; }
-  .qr-url {
-    margin-top: 10px;
-    font-size: 0.72rem;
-    color: var(--text-light);
-    word-break: break-all;
-  }
-  .qr-warning {
-    background: #fff8e1;
-    border: 1px solid #ffe082;
-    color: #795800;
-    border-radius: 10px;
-    padding: 12px 16px;
-    font-size: 0.82rem;
-    line-height: 1.5;
-  }
 
   /* Restart btn */
   .btn-restart {
@@ -501,6 +466,21 @@
     margin-bottom: 14px;
   }
 
+  /* Fix 2: フォーカス可視スタイル */
+  .option-btn:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+    border-color: var(--primary);
+  }
+  .btn:focus-visible,
+  .btn-restart:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+  }
+  .btn-back:focus-visible {
+    outline-color: var(--primary-light);
+  }
+
   @media (max-width: 480px) {
     .header { padding: 20px 16px 18px; }
     .header h1 { font-size: 1.2rem; }
@@ -513,7 +493,7 @@
 <body>
 
 <div class="header">
-  <div class="header-icon">🦴</div>
+  <div class="header-icon" aria-hidden="true">🦴</div>
   <h1>骨粗鬆症治療アンケート</h1>
   <p>日本骨粗鬆症学会ガイドライン2023年版に基づく治療選択支援</p>
 </div>
@@ -607,6 +587,7 @@ function buildDots() {
   for (let i = 0; i < TOTAL; i++) {
     const d = document.createElement('div');
     d.className = 'progress-dot' + (i === current ? ' current' : (i < current ? ' done' : ''));
+    d.setAttribute('aria-hidden', 'true');
     container.appendChild(d);
   }
 }
@@ -625,21 +606,24 @@ function renderQuestion() {
   const q = questions[current];
   const sel = answers[current];
 
+  const qTextId = `q-text-${current}`;
   const html = `
     <div class="question-card">
       <div class="question-header">
-        <div class="question-badge">Q${current + 1}</div>
-        <div class="question-text">${q.text}</div>
+        <div class="question-badge" aria-hidden="true">Q${current + 1}</div>
+        <div class="question-text" id="${qTextId}">${q.text}</div>
       </div>
-      ${q.note ? `<div class="question-note">📋 ${q.note}</div>` : ''}
-      <div class="options">
+      ${q.note ? `<div class="question-note"><span aria-hidden="true">📋</span> ${q.note}</div>` : ''}
+      <div class="options" role="radiogroup" aria-labelledby="${qTextId}">
         ${q.options.map((opt, i) => `
           <button class="option-btn ${sel === i ? 'selected' : ''}"
+                  role="radio"
+                  aria-checked="${sel === i ? 'true' : 'false'}"
                   onclick="selectOption(${i})" data-idx="${i}">
-            <div class="option-circle">${sel === i ? '' : ''}</div>
-            <span class="option-label">${opt.label}</span>
+            <div class="option-circle" aria-hidden="true">${sel === i ? '' : ''}</div>
+            <span class="option-label" aria-hidden="true">${opt.label}</span>
             <span class="option-text">${opt.text}</span>
-            <span class="score-tag">+${opt.score}点</span>
+            <span class="score-tag" aria-label="${opt.score}点">+${opt.score}点</span>
           </button>
         `).join('')}
       </div>
@@ -735,7 +719,7 @@ function showResult() {
   const html = `
     <div class="result-screen">
       <div class="verdict-banner ${v.cls}">
-        <div class="verdict-emoji">${v.emoji}</div>
+        <div class="verdict-emoji" aria-hidden="true">${v.emoji}</div>
         <div class="verdict-title">${v.title}</div>
         <div class="verdict-subtitle">${v.subtitle}</div>
       </div>
@@ -791,13 +775,6 @@ function showResult() {
         </div>
       </section>
 
-      <div class="qr-card">
-        <h3>QRコード</h3>
-        <p>このアンケートを患者さんにシェア</p>
-        <div id="qrcode"></div>
-        <div class="qr-url" id="qrUrl"></div>
-      </div>
-
       <button class="btn-restart" onclick="restart()">🔄 もう一度アンケートを行う</button>
     </div>
   `;
@@ -810,17 +787,6 @@ function showResult() {
     if (bar) bar.style.width = pct + '%';
   }, 100);
 
-  // QR code - self-contained generator
-  const url = window.location.href.split('#')[0];
-  const qrEl = document.getElementById('qrcode');
-  const qrUrlEl = document.getElementById('qrUrl');
-  try {
-    const svg = generateQRSVG(url, 200);
-    qrEl.innerHTML = svg;
-    qrUrlEl.textContent = url;
-  } catch(e) {
-    qrEl.innerHTML = `<div class="qr-warning">⚠️ QRコードの生成に失敗しました。</div>`;
-  }
 }
 
 // =============================================
