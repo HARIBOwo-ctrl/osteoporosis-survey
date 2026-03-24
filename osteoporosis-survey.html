@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>骨粗鬆症治療アンケート</title>
+<!-- QR code generated inline, no external dependency -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap');
+
+  :root {
+    --primary: #1a4a6b;
+    --primary-light: #2d6e9e;
+    --accent: #e8773a;
+    --accent-light: #f5a47a;
+    --success: #2e7d5a;
+    --warning: #c97a00;
+    --danger: #b03030;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --text: #1c2b3a;
+    --text-light: #5a7080;
+    --border: #d0dce8;
+    --shadow: 0 4px 24px rgba(26,74,107,0.10);
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Header */
+  .header {
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: white;
+    padding: 28px 32px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+  }
+  .header-icon {
+    font-size: 2.4rem;
+    margin-bottom: 8px;
+  }
+  .header h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .header p {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    font-weight: 300;
+  }
+
+  /* Progress */
+  .progress-container {
+    width: 100%;
+    max-width: 680px;
+    padding: 20px 24px 0;
+  }
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .progress-bar-bg {
+    width: 100%;
+    height: 6px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 99px;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  }
+  .progress-dots {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding: 0 2px;
+  }
+  .progress-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--border);
+    transition: background 0.3s;
+  }
+  .progress-dot.done { background: var(--primary); }
+  .progress-dot.current { background: var(--accent); transform: scale(1.3); }
+
+  /* Main */
+  .main {
+    width: 100%;
+    max-width: 680px;
+    padding: 20px 24px 40px;
+    flex: 1;
+  }
+
+  /* Question Card */
+  .question-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px;
+    margin-bottom: 16px;
+    animation: slideIn 0.35s cubic-bezier(.4,0,.2,1);
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .question-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .question-badge {
+    flex-shrink: 0;
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .question-text {
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--text);
+    flex: 1;
+  }
+  .question-note {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    background: #f0f4f8;
+    border-left: 3px solid var(--primary-light);
+    padding: 8px 12px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  /* Options */
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    font-weight: 400;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .option-btn:hover {
+    border-color: var(--primary-light);
+    background: #f0f6fc;
+    transform: translateX(3px);
+  }
+  .option-btn.selected {
+    border-color: var(--primary);
+    background: #eaf3fb;
+    color: var(--primary);
+    font-weight: 500;
+  }
+  .option-btn.selected .option-circle {
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+  .option-btn.selected .option-circle::after {
+    content: '✓';
+    color: white;
+    font-size: 0.75rem;
+  }
+  .option-circle {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .option-label {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    font-weight: 500;
+    margin-right: 4px;
+    flex-shrink: 0;
+  }
+  .option-text { flex: 1; line-height: 1.4; }
+
+  /* Score tag */
+  .score-tag {
+    margin-left: auto;
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 99px;
+    background: #f0f4f8;
+    color: var(--text-light);
+  }
+  .option-btn.selected .score-tag {
+    background: var(--primary);
+    color: white;
+  }
+
+  /* Nav */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    gap: 12px;
+  }
+  .btn {
+    padding: 13px 28px;
+    border-radius: 12px;
+    border: none;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .btn-back {
+    background: white;
+    color: var(--text-light);
+    border: 2px solid var(--border);
+  }
+  .btn-back:hover { border-color: var(--primary-light); color: var(--primary); }
+  .btn-next {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    flex: 1;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(26,74,107,0.3);
+  }
+  .btn-next:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,74,107,0.4); }
+  .btn-next:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+  .btn-result {
+    background: linear-gradient(135deg, var(--accent), #d45f20);
+    color: white;
+    flex: 1;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(232,119,58,0.3);
+  }
+  .btn-result:hover { transform: translateY(-1px); }
+  .btn-result:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  /* Result Screen */
+  .result-screen { animation: slideIn 0.4s cubic-bezier(.4,0,.2,1); }
+
+  .verdict-banner {
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .verdict-banner.strong {
+    background: linear-gradient(135deg, #7b1c1c, #b03030);
+    color: white;
+  }
+  .verdict-banner.consider {
+    background: linear-gradient(135deg, #7a4800, #c97a00);
+    color: white;
+  }
+  .verdict-banner.continue {
+    background: linear-gradient(135deg, #1a4a2e, #2e7d5a);
+    color: white;
+  }
+  .verdict-emoji { font-size: 2.8rem; margin-bottom: 8px; }
+  .verdict-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .verdict-subtitle { font-size: 0.88rem; opacity: 0.88; line-height: 1.5; }
+
+  /* Score bar */
+  .score-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px 24px;
+    margin-bottom: 14px;
+  }
+  .score-card h3 {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+  }
+  .score-display {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  .score-num {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1;
+  }
+  .score-denom { font-size: 1rem; color: var(--text-light); margin-top: 8px; }
+  .score-bar-wrap { flex: 1; }
+  .score-bar-bg {
+    height: 12px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.8s cubic-bezier(.4,0,.2,1) 0.3s;
+  }
+  .score-bar-fill.strong { background: linear-gradient(90deg, #b03030, #e05050); }
+  .score-bar-fill.consider { background: linear-gradient(90deg, #c97a00, #f0a830); }
+  .score-bar-fill.continue { background: linear-gradient(90deg, #2e7d5a, #4caf85); }
+  .score-thresholds {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--text-light);
+    margin-top: 6px;
+    padding: 0 2px;
+  }
+
+  /* Reason */
+  .reason-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .reason-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: var(--text);
+    line-height: 1.5;
+    padding: 10px 14px;
+    background: #f8fafc;
+    border-radius: 10px;
+    border-left: 3px solid var(--primary-light);
+  }
+  .reason-dot { font-size: 1rem; flex-shrink: 0; }
+
+  /* Answer review */
+  .answers-grid { display: flex; flex-direction: column; gap: 8px; }
+  .answer-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #f4f7fb;
+    border-radius: 10px;
+    font-size: 0.85rem;
+  }
+  .answer-q { color: var(--text-light); font-weight: 600; flex-shrink: 0; min-width: 28px; }
+  .answer-a { color: var(--text); flex: 1; line-height: 1.4; }
+  .answer-score {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: var(--primary);
+    color: white;
+    flex-shrink: 0;
+  }
+
+  /* Guideline note */
+  .guideline-box {
+    background: #f0f4f8;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    border: 1px solid var(--border);
+  }
+  .guideline-box strong { color: var(--primary); }
+
+  /* QR Section */
+  .qr-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px 24px;
+    margin-top: 16px;
+    text-align: center;
+  }
+  .qr-card h3 {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+  .qr-card p { font-size: 0.8rem; color: var(--text-light); margin-bottom: 16px; }
+  #qrcode { display: inline-block; }
+  #qrcode img, #qrcode canvas { border-radius: 8px; }
+  .qr-url {
+    margin-top: 10px;
+    font-size: 0.72rem;
+    color: var(--text-light);
+    word-break: break-all;
+  }
+  .qr-warning {
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    color: #795800;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  /* Restart btn */
+  .btn-restart {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: white;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-light);
+    cursor: pointer;
+    margin-top: 16px;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-restart:hover { border-color: var(--primary); color: var(--primary); }
+
+  /* Sections */
+  section.result-section {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px 24px;
+    margin-bottom: 14px;
+  }
+  section.result-section h3 {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+  }
+
+  @media (max-width: 480px) {
+    .header { padding: 20px 16px 18px; }
+    .header h1 { font-size: 1.2rem; }
+    .main { padding: 16px 12px 32px; }
+    .question-card { padding: 20px 16px; }
+    .question-text { font-size: 0.98rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-icon">🦴</div>
+  <h1>骨粗鬆症治療アンケート</h1>
+  <p>日本骨粗鬆症学会ガイドライン2023年版に基づく治療選択支援</p>
+</div>
+
+<div class="progress-container" id="progressContainer">
+  <div class="progress-info">
+    <span id="progressLabel">質問 1 / 6</span>
+    <span id="progressPct">0%</span>
+  </div>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+  </div>
+  <div class="progress-dots" id="progressDots"></div>
+</div>
+
+<div class="main" id="mainArea"></div>
+
+<script>
+const questions = [
+  {
+    id: 'q1',
+    text: '現在、骨粗鬆症の治療を受けているにもかかわらず、新たに骨折しましたか？',
+    note: 'ガイドライン：治療中の骨折は治療失敗と見なし注射剤への変更を強く推奨（推奨グレードA）。治療前骨折（既存骨折）も高骨折リスクの重要因子です',
+    options: [
+      { label: '①', text: '治療中に骨折した', score: 5 },
+      { label: '②', text: '治療を始める前に骨折したことがある', score: 2 },
+      { label: '③', text: '骨折したことはない', score: 0 },
+    ]
+  },
+  {
+    id: 'q2',
+    text: '最近の骨密度検査の結果を教えてください（ない場合は近いものを選択）',
+    note: 'YAM：若年成人平均値 / Tスコア：同年代との比較。YAM 60%未満またはTスコア−2.5以下は高骨折リスク群',
+    options: [
+      { label: '①', text: 'YAM 60%未満、またはTスコア −2.5以下', score: 3 },
+      { label: '②', text: 'YAM 60〜70%、またはTスコア −2.5〜−1.0', score: 1 },
+      { label: '③', text: 'YAM 70%以上、またはTスコア −1.0以上', score: 0 },
+      { label: '④', text: '検査を受けたことがない / わからない', score: 1 },
+    ]
+  },
+  {
+    id: 'q3',
+    text: '胃や食道に関する症状はありますか？',
+    note: '逆流性食道炎・胃潰瘍などの上部消化管障害がある場合、経口ビスホスホネート製剤は相対的禁忌となります',
+    options: [
+      { label: '①', text: 'はい、胃・食道の症状が強い（胃潰瘍・逆流性食道炎など）', score: 3 },
+      { label: '②', text: '軽い症状がある（胃もたれ程度）', score: 1 },
+      { label: '③', text: 'ほとんどない', score: 0 },
+    ]
+  },
+  {
+    id: 'q4',
+    text: '飲み薬（毎日・毎週）を飲み忘れることがありますか？',
+    note: '服薬アドヒアランス不良は治療失敗の主な原因。忘れやすい患者には注射剤（月1回〜年1〜2回）が有効',
+    options: [
+      { label: '①', text: 'よくある（週1回以上）', score: 3 },
+      { label: '②', text: 'たまにある（月1〜3回程度）', score: 2 },
+      { label: '③', text: 'ほとんどない', score: 0 },
+    ]
+  },
+  {
+    id: 'q5',
+    text: '飲み薬の服用ルール（起床後すぐ・水のみ・30分横にならない等）を守れていますか？',
+    note: 'ビスホスホネートは服用方法が複雑。ルール遵守が難しい場合、消化管副作用や効果減弱のリスクがあります',
+    options: [
+      { label: '①', text: 'ほとんど守れていない', score: 2 },
+      { label: '②', text: '守れないことがある', score: 1 },
+      { label: '③', text: 'しっかり守れている', score: 0 },
+    ]
+  },
+  {
+    id: 'q6',
+    text: '注射による治療に興味はありますか？',
+    note: '患者の治療選好（Shared Decision Making）も治療継続率に影響します',
+    options: [
+      { label: '①', text: '知っていて、ぜひ試してみたい', score: 2 },
+      { label: '②', text: '知らなかったが、興味がある', score: 2 },
+      { label: '③', text: '注射は少し不安だが考えてみたい', score: 1 },
+      { label: '④', text: '注射は避けたい', score: 0 },
+    ]
+  },
+  {
+    id: 'q7',
+    text: '現在の薬の費用（自己負担額）についてどう感じていますか？',
+    note: '【参考：3割負担の目安】内服薬（BP製剤）：月約300〜800円 / 注射剤・月1回（デノスマブ等）：月約1,500〜3,000円 / 注射剤・年1〜2回（ゾレドロン酸等）：月換算 約500〜1,500円 / テリパラチド（毎日〜週1〜2回注射）：月約2,000〜5,000円',
+    options: [
+      { label: '①', text: '負担が大きく、治療継続が難しいと感じている', score: 2 },
+      { label: '②', text: 'やや負担を感じるが、なんとか続けられている', score: 1 },
+      { label: '③', text: '特に負担は感じていない', score: 0 },
+    ]
+  },
+];
+
+const TOTAL = questions.length;
+let current = 0;
+let answers = new Array(TOTAL).fill(null);
+
+function buildDots() {
+  const container = document.getElementById('progressDots');
+  container.innerHTML = '';
+  for (let i = 0; i < TOTAL; i++) {
+    const d = document.createElement('div');
+    d.className = 'progress-dot' + (i === current ? ' current' : (i < current ? ' done' : ''));
+    container.appendChild(d);
+  }
+}
+
+function updateProgress() {
+  const pct = Math.round((current / TOTAL) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `質問 ${current + 1} / ${TOTAL}`;
+  document.getElementById('progressPct').textContent = pct + '%';
+  buildDots();
+}
+
+function renderQuestion() {
+  updateProgress();
+  document.getElementById('progressContainer').style.display = '';
+  const q = questions[current];
+  const sel = answers[current];
+
+  const html = `
+    <div class="question-card">
+      <div class="question-header">
+        <div class="question-badge">Q${current + 1}</div>
+        <div class="question-text">${q.text}</div>
+      </div>
+      ${q.note ? `<div class="question-note">📋 ${q.note}</div>` : ''}
+      <div class="options">
+        ${q.options.map((opt, i) => `
+          <button class="option-btn ${sel === i ? 'selected' : ''}"
+                  onclick="selectOption(${i})" data-idx="${i}">
+            <div class="option-circle">${sel === i ? '' : ''}</div>
+            <span class="option-label">${opt.label}</span>
+            <span class="option-text">${opt.text}</span>
+            <span class="score-tag">+${opt.score}点</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="nav-row">
+        ${current > 0
+          ? `<button class="btn btn-back" onclick="goBack()">◀ 戻る</button>`
+          : `<div></div>`}
+        ${current < TOTAL - 1
+          ? `<button class="btn btn-next" id="nextBtn" onclick="goNext()" ${sel === null ? 'disabled' : ''}>次へ ▶</button>`
+          : `<button class="btn btn-result" id="nextBtn" onclick="showResult()" ${sel === null ? 'disabled' : ''}>判定する 🔍</button>`
+        }
+      </div>
+    </div>
+  `;
+  document.getElementById('mainArea').innerHTML = html;
+}
+
+function selectOption(idx) {
+  answers[current] = idx;
+  renderQuestion();
+}
+
+function goNext() {
+  if (answers[current] === null) return;
+  current++;
+  renderQuestion();
+}
+
+function goBack() {
+  if (current > 0) { current--; renderQuestion(); }
+}
+
+function calcScore() {
+  let total = 0;
+  const breakdown = [];
+  questions.forEach((q, qi) => {
+    const ai = answers[qi];
+    if (ai !== null) {
+      const s = q.options[ai].score;
+      total += s;
+      breakdown.push({ q: qi + 1, text: q.options[ai].text, score: s });
+    }
+  });
+  return { total, breakdown };
+}
+
+function getVerdict(total) {
+  // 治療中骨折 (Q1選択肢①) = スコア5点が付く → 強く推奨
+  const q1ans = answers[0];
+  const q3ans = answers[2];
+  if ((q1ans === 0) || total >= 8) {
+    return 'strong';
+  } else if (total >= 3) {
+    return 'consider';
+  } else {
+    return 'continue';
+  }
+}
+
+function showResult() {
+  document.getElementById('progressContainer').style.display = 'none';
+  const { total, breakdown } = calcScore();
+  const verdict = getVerdict(total);
+  const maxScore = 18;
+  const pct = Math.round((total / maxScore) * 100);
+
+  const verdictConfig = {
+    strong: {
+      emoji: '🚨',
+      title: '注射剤への変更を強く推奨',
+      subtitle: '複数の強いリスク因子が確認されました。ガイドラインに基づき、注射剤（デノスマブ、ゾレドロン酸、テリパラチドなど）への変更を積極的に検討してください。',
+      cls: 'strong',
+      reasons: buildReasons(verdict, total),
+    },
+    consider: {
+      emoji: '💉',
+      title: '注射剤への変更を考慮',
+      subtitle: 'いくつかのリスク因子が確認されました。患者さんの希望も踏まえながら、注射剤への切り替えを検討する余地があります。',
+      cls: 'consider',
+      reasons: buildReasons(verdict, total),
+    },
+    continue: {
+      emoji: '💊',
+      title: '内服薬の継続が適切',
+      subtitle: '現時点では明確な変更適応は確認されませんでした。引き続き内服薬を継続しながら、定期的に再評価を行ってください。',
+      cls: 'continue',
+      reasons: buildReasons(verdict, total),
+    },
+  };
+
+  const v = verdictConfig[verdict];
+
+  const html = `
+    <div class="result-screen">
+      <div class="verdict-banner ${v.cls}">
+        <div class="verdict-emoji">${v.emoji}</div>
+        <div class="verdict-title">${v.title}</div>
+        <div class="verdict-subtitle">${v.subtitle}</div>
+      </div>
+
+      <div class="score-card">
+        <h3>総合スコア</h3>
+        <div class="score-display">
+          <div>
+            <div class="score-num">${total}</div>
+            <div class="score-denom">/ ${maxScore} 点</div>
+          </div>
+          <div class="score-bar-wrap">
+            <div class="score-bar-bg">
+              <div class="score-bar-fill ${verdict}" id="scoreBar" style="width:0%"></div>
+            </div>
+            <div class="score-thresholds">
+              <span>0</span>
+              <span>3点〜考慮</span>
+              <span>8点〜強く推奨</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="result-section">
+        <h3>判定根拠</h3>
+        <ul class="reason-list">
+          ${v.reasons.map(r => `<li class="reason-item"><span class="reason-dot">${r.icon}</span><span>${r.text}</span></li>`).join('')}
+        </ul>
+      </section>
+
+      <section class="result-section">
+        <h3>回答内容・スコア内訳</h3>
+        <div class="answers-grid">
+          ${breakdown.map(b => `
+            <div class="answer-row">
+              <span class="answer-q">Q${b.q}</span>
+              <span class="answer-a">${b.text}</span>
+              ${b.score > 0 ? `<span class="answer-score">+${b.score}</span>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="result-section">
+        <h3>ガイドライン参照</h3>
+        <div class="guideline-box">
+          <strong>日本骨粗鬆症学会 骨粗鬆症の予防と治療ガイドライン2023年版</strong>より<br>
+          治療中骨折・重度骨密度低下（YAM&lt;60%）・消化管障害・服薬アドヒアランス不良は
+          注射剤（ビスホスホネート注射・デノスマブ・テリパラチドなど）への変更を支持する
+          重要な臨床判断因子とされています。本アンケートはあくまで補助ツールであり、
+          最終的な治療方針は担当医師の判断に基づきます。
+        </div>
+      </section>
+
+      <div class="qr-card">
+        <h3>QRコード</h3>
+        <p>このアンケートを患者さんにシェア</p>
+        <div id="qrcode"></div>
+        <div class="qr-url" id="qrUrl"></div>
+      </div>
+
+      <button class="btn-restart" onclick="restart()">🔄 もう一度アンケートを行う</button>
+    </div>
+  `;
+
+  document.getElementById('mainArea').innerHTML = html;
+
+  // Animate score bar
+  setTimeout(() => {
+    const bar = document.getElementById('scoreBar');
+    if (bar) bar.style.width = pct + '%';
+  }, 100);
+
+  // QR code - self-contained generator
+  const url = window.location.href.split('#')[0];
+  const qrEl = document.getElementById('qrcode');
+  const qrUrlEl = document.getElementById('qrUrl');
+  try {
+    const svg = generateQRSVG(url, 200);
+    qrEl.innerHTML = svg;
+    qrUrlEl.textContent = url;
+  } catch(e) {
+    qrEl.innerHTML = `<div class="qr-warning">⚠️ QRコードの生成に失敗しました。</div>`;
+  }
+}
+
+// =============================================
+// 自前QRコード生成（Mode: Byte, ECC: M, Version 1-10）
+// =============================================
+function generateQRSVG(text, size) {
+  const matrix = createQRMatrix(text);
+  const n = matrix.length;
+  const cellSize = size / (n + 8);
+  const offset = cellSize * 4;
+  const totalSize = size + cellSize * 2;
+
+  let rects = '';
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      if (matrix[r][c]) {
+        const x = offset + c * cellSize;
+        const y = offset + r * cellSize;
+        rects += `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${cellSize.toFixed(2)}" height="${cellSize.toFixed(2)}" fill="#1a4a6b"/>`;
+      }
+    }
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${totalSize}" height="${totalSize}" viewBox="0 0 ${totalSize} ${totalSize}">
+    <rect width="${totalSize}" height="${totalSize}" fill="white" rx="8"/>
+    ${rects}
+  </svg>`;
+}
+
+function createQRMatrix(text) {
+  // Encode as UTF-8 bytes
+  const encoder = new TextEncoder();
+  const data = encoder.encode(text);
+
+  // Determine version (1-10) based on data length (ECC level M)
+  const capacities = [0,16,28,44,64,86,108,124,154,182,216];
+  let version = 1;
+  while (version <= 10 && capacities[version] < data.length + 3) version++;
+  if (version > 10) version = 10;
+
+  const size = version * 4 + 17;
+  let mat = Array.from({length: size}, () => new Array(size).fill(null));
+
+  // Place finder patterns
+  placeFinderPattern(mat, 0, 0);
+  placeFinderPattern(mat, 0, size - 7);
+  placeFinderPattern(mat, size - 7, 0);
+
+  // Separators
+  for (let i = 0; i < 8; i++) {
+    setMod(mat, 7, i, false); setMod(mat, i, 7, false);
+    setMod(mat, 7, size-1-i, false); setMod(mat, i, size-8, false);
+    setMod(mat, size-8, i, false); setMod(mat, size-1-i, 7, false);
+  }
+
+  // Timing patterns
+  for (let i = 8; i < size - 8; i++) {
+    setMod(mat, 6, i, i % 2 === 0);
+    setMod(mat, i, 6, i % 2 === 0);
+  }
+
+  // Dark module
+  setMod(mat, size - 8, 8, true);
+
+  // Alignment patterns for version >= 2
+  if (version >= 2) {
+    const alignPos = getAlignmentPositions(version);
+    for (const r of alignPos) {
+      for (const c of alignPos) {
+        if (mat[r][c] === null) placeAlignmentPattern(mat, r, c);
+      }
+    }
+  }
+
+  // Format info placeholders
+  const fmtPositions = getFormatPositions(size);
+  for (const [r,c] of fmtPositions) setMod(mat, r, c, false);
+
+  // Build data codewords
+  const codewords = buildCodewords(data, version);
+
+  // Place data bits
+  placeData(mat, codewords, size);
+
+  // Apply mask pattern 0
+  applyMask(mat, size, 0);
+
+  // Place format info (ECC M, mask 0) = 101010000010010
+  const formatBits = [1,0,1,0,1,0,0,0,0,0,1,0,0,1,0];
+  placeFormatInfo(mat, formatBits, size);
+
+  // Convert null -> false
+  for (let r = 0; r < size; r++)
+    for (let c = 0; c < size; c++)
+      if (mat[r][c] === null) mat[r][c] = false;
+
+  return mat;
+}
+
+function setMod(mat, r, c, v) {
+  if (r >= 0 && r < mat.length && c >= 0 && c < mat.length) mat[r][c] = v;
+}
+
+function placeFinderPattern(mat, row, col) {
+  for (let r = 0; r < 7; r++)
+    for (let c = 0; c < 7; c++) {
+      const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
+      const onInner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+      setMod(mat, row+r, col+c, onBorder || onInner);
+    }
+}
+
+function placeAlignmentPattern(mat, row, col) {
+  for (let r = -2; r <= 2; r++)
+    for (let c = -2; c <= 2; c++) {
+      const v = r === -2||r===2||c===-2||c===2||(r===0&&c===0);
+      setMod(mat, row+r, col+c, v);
+    }
+}
+
+function getAlignmentPositions(version) {
+  const table = {2:[6,18],3:[6,22],4:[6,26],5:[6,30],6:[6,34],
+    7:[6,22,38],8:[6,24,42],9:[6,26,46],10:[6,28,50]};
+  return table[version] || [];
+}
+
+function getFormatPositions(size) {
+  const pos = [];
+  for (let i = 0; i <= 8; i++) {
+    if (i !== 6) { pos.push([8,i]); pos.push([i,8]); }
+    if (i !== 6) { pos.push([8, size-1-i]); pos.push([size-1-i, 8]); }
+  }
+  return pos;
+}
+
+function placeFormatInfo(mat, bits, size) {
+  const seq1r = [8,8,8,8,8,8,8,8,7,5,4,3,2,1,0];
+  const seq1c = [0,1,2,3,4,5,7,8,8,8,8,8,8,8,8];
+  const seq2r = [size-1,size-2,size-3,size-4,size-5,size-6,size-7,size-8];
+  const seq2c = [8,8,8,8,8,8,8,8];
+  const seq3r = [8,8,8,8,8,8,8];
+  const seq3c = [size-8,size-7,size-6,size-5,size-4,size-3,size-2];
+
+  for (let i = 0; i < 8; i++) { setMod(mat, seq2r[i], seq2c[i], bits[i]===1); }
+  for (let i = 0; i < 7; i++) { setMod(mat, seq3r[i], seq3c[i], bits[i+8]===1); }
+  for (let i = 0; i < 15; i++) { setMod(mat, seq1r[i], seq1c[i], bits[i]===1); }
+}
+
+function buildCodewords(data, version) {
+  // ECC M data codeword counts per version
+  const dataCW = [0,16,28,44,64,86,108,124,154,182,216];
+  const totalData = dataCW[version];
+
+  // ECC codewords per block (version, ECC M)
+  const eccInfo = {
+    1:{blocks:1,ecc:10}, 2:{blocks:1,ecc:16}, 3:{blocks:1,ecc:26},
+    4:{blocks:2,ecc:18}, 5:{blocks:2,ecc:24}, 6:{blocks:4,ecc:16},
+    7:{blocks:4,ecc:18}, 8:{blocks:4,ecc:22}, 9:{blocks:5,ecc:22},
+    10:{blocks:5,ecc:26}
+  };
+
+  // Build bit string
+  let bits = [];
+  // Mode indicator: byte = 0100
+  bits.push(0,1,0,0);
+  // Character count (8 bits for version 1-9)
+  const len = Math.min(data.length, totalData - 3);
+  for (let i = 7; i >= 0; i--) bits.push((len >> i) & 1);
+  // Data bytes
+  for (let i = 0; i < len; i++)
+    for (let b = 7; b >= 0; b--) bits.push((data[i] >> b) & 1);
+  // Terminator
+  for (let i = 0; i < 4 && bits.length < totalData * 8; i++) bits.push(0);
+  // Pad to byte boundary
+  while (bits.length % 8) bits.push(0);
+  // Pad codewords
+  const padBytes = [0xEC, 0x11];
+  let padIdx = 0;
+  while (bits.length < totalData * 8) {
+    const pb = padBytes[padIdx % 2]; padIdx++;
+    for (let b = 7; b >= 0; b--) bits.push((pb >> b) & 1);
+  }
+  // Convert to bytes
+  const cw = [];
+  for (let i = 0; i < bits.length; i += 8) {
+    let v = 0;
+    for (let b = 0; b < 8; b++) v = (v << 1) | (bits[i+b] || 0);
+    cw.push(v);
+  }
+
+  // ECC generation
+  const info = eccInfo[version];
+  const blocks = info.blocks;
+  const eccPerBlock = info.ecc;
+  const cwPerBlock = Math.floor(totalData / blocks);
+  const remainder = totalData % blocks;
+
+  const dataBlocks = [];
+  let pos = 0;
+  for (let b = 0; b < blocks; b++) {
+    const sz = cwPerBlock + (b >= blocks - remainder ? 1 : 0);
+    dataBlocks.push(cw.slice(pos, pos + sz));
+    pos += sz;
+  }
+  const eccBlocks = dataBlocks.map(db => rsECC(db, eccPerBlock));
+
+  // Interleave
+  const result = [];
+  const maxData = Math.max(...dataBlocks.map(b=>b.length));
+  for (let i = 0; i < maxData; i++)
+    for (const db of dataBlocks) if (i < db.length) result.push(db[i]);
+  for (let i = 0; i < eccPerBlock; i++)
+    for (const eb of eccBlocks) if (i < eb.length) result.push(eb[i]);
+
+  return result;
+}
+
+// Reed-Solomon ECC
+const GF_EXP = new Uint8Array(512);
+const GF_LOG = new Uint8Array(256);
+(function() {
+  let x = 1;
+  for (let i = 0; i < 255; i++) {
+    GF_EXP[i] = x; GF_LOG[x] = i;
+    x = x << 1; if (x & 0x100) x ^= 0x11D;
+  }
+  for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+})();
+
+function gfMul(a, b) { return (a && b) ? GF_EXP[GF_LOG[a] + GF_LOG[b]] : 0; }
+
+function rsECC(data, eccCount) {
+  let gen = [1];
+  for (let i = 0; i < eccCount; i++) {
+    const g = [1, GF_EXP[i]];
+    const ng = new Array(gen.length + 1).fill(0);
+    for (let j = 0; j < gen.length; j++)
+      for (let k = 0; k < g.length; k++)
+        ng[j+k] ^= gfMul(gen[j], g[k]);
+    gen = ng;
+  }
+  let rem = [...data];
+  for (let i = 0; i < eccCount; i++) rem.push(0);
+  for (let i = 0; i < data.length; i++) {
+    const c = rem[i];
+    if (c) for (let j = 0; j < gen.length; j++) rem[i+j] ^= gfMul(gen[j], c);
+  }
+  return rem.slice(data.length);
+}
+
+function placeData(mat, codewords, size) {
+  let cwIdx = 0, bitIdx = 7;
+  let up = true;
+  for (let col = size - 1; col > 0; col -= 2) {
+    if (col === 6) col--;
+    const cols = [col, col - 1];
+    for (let row = 0; row < size; row++) {
+      const r = up ? size - 1 - row : row;
+      for (const c of cols) {
+        if (mat[r][c] === null) {
+          const cw = cwIdx < codewords.length ? codewords[cwIdx] : 0;
+          mat[r][c] = ((cw >> bitIdx) & 1) === 1;
+          bitIdx--;
+          if (bitIdx < 0) { bitIdx = 7; cwIdx++; }
+        }
+      }
+    }
+    up = !up;
+  }
+}
+
+function applyMask(mat, size, maskNum) {
+  for (let r = 0; r < size; r++)
+    for (let c = 0; c < size; c++)
+      if (mat[r][c] !== null) {
+        let mask = false;
+        if (maskNum === 0) mask = (r + c) % 2 === 0;
+        if (mask) mat[r][c] = !mat[r][c];
+      }
+}
+
+function buildReasons(verdict, total) {
+  const reasons = [];
+  const q1 = answers[0], q2 = answers[1], q3 = answers[2], q4 = answers[3], q5 = answers[4], q6 = answers[5], q7 = answers[6];
+
+  if (q1 === 0) reasons.push({ icon: '🔴', text: '治療中に骨折が発生しており、現在の治療が無効と判断されます（ガイドライン推奨グレードA）' });
+  if (q1 === 1) reasons.push({ icon: '🦴', text: '治療開始前に骨折の既往があり、既存骨折は骨折リスクを高める重要な因子です。注射剤を含む強化治療の検討が望まれます' });
+  if (q2 === 0) reasons.push({ icon: '📉', text: '骨密度が著しく低下しており（YAM 60%未満 / Tスコア −2.5以下）、高骨折リスク群に該当します' });
+  if (q2 === 3) reasons.push({ icon: '📊', text: '骨密度データが不明のため、注射剤移行の検討を含めた精査が望ましい状況です' });
+  if (q3 === 0) reasons.push({ icon: '⚠️', text: '重篤な上部消化管症状があり、経口ビスホスホネートの継続使用はリスクが高い状況です' });
+  if (q3 === 1) reasons.push({ icon: '🫃', text: '軽度の消化管症状があり、経口剤の長期継続に注意が必要です' });
+  if (q4 === 0) reasons.push({ icon: '⏰', text: '服薬忘れが頻繁で、治療効果が不十分になっている可能性があります。長期作用型注射剤が適しています' });
+  if (q4 === 1) reasons.push({ icon: '⏰', text: '時折の服薬忘れがあり、アドヒアランス改善のため投与頻度の少ない注射剤が選択肢になります' });
+  if (q5 === 0) reasons.push({ icon: '📋', text: '服用ルールの遵守が難しく、副作用リスクや効果減弱が懸念されます' });
+  if ((q6 === 0 || q6 === 1) && verdict !== 'continue') reasons.push({ icon: '💬', text: '患者さん自身が注射剤に関心を持っており、Shared Decision Makingの観点からも切り替えを検討できます' });
+  if (q7 === 0) reasons.push({ icon: '💴', text: '薬の費用負担が大きく治療継続が困難な状況です。年1〜2回のゾレドロン酸注射（月換算 約500〜1,500円）など、内服薬より安価になる注射剤も検討できます' });
+  if (q7 === 1) reasons.push({ icon: '💰', text: 'やや費用負担を感じています。注射剤の種類によっては内服薬と同程度またはより安価な選択肢もあります' });
+
+  if (verdict === 'continue' && reasons.length === 0) {
+    reasons.push({ icon: '✅', text: '治療中骨折なし、骨密度は比較的良好、服薬アドヒアランスも良好です' });
+    reasons.push({ icon: '✅', text: '現時点では内服薬の継続が適切と判断されます。定期的なフォローアップを続けてください' });
+  }
+
+  if (reasons.length === 0) {
+    reasons.push({ icon: 'ℹ️', text: `総合スコア ${total}点。複数の因子が重なり、注射剤への変更が考慮されます` });
+  }
+
+  return reasons;
+}
+
+function restart() {
+  current = 0;
+  answers = new Array(TOTAL).fill(null);
+  renderQuestion();
+}
+
+// Init
+renderQuestion();
+</script>
+</body>
+</html>
